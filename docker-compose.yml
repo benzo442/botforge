@@ -1,0 +1,19 @@
+services:
+  botforge:
+    build: .
+    container_name: botforge
+    ports:
+      - "3000:3000"
+    volumes:
+      # فوليوم باسم، وده أسهل حاجة ومش بيتلخبط في صلاحيات الملفات.
+      - botforge-data:/data
+      # لو عايز تشوف الملفات من على جهازك، استخدم السطر ده بدل اللي فوق:
+      # - ./data:/data
+    environment:
+      - PORT=3000
+      - MAX_BOTS_PER_USER=3
+      # - COOKIE_SECURE=1   # شيل الكومنت لما تحط المنصة على HTTPS
+    restart: unless-stopped
+
+volumes:
+  botforge-data:
